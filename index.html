@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+<div class="sidebar">
+    <h2>User Panel</h2>
+    <a onclick="showSection('dashboard')">Dashboard</a>
+    <a onclick="showSection('profile')">Manage Profile</a>
+    <a onclick="showSection('password')">Change Password</a>
+    <a onclick="showSection('invoice')">Manage Invoice</a>
+    <a onclick="showSection('orders')">Manage Orders</a>
+</div>
+
+<div class="content">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="section active">
+        <div class="card dashboard-card">
+            <div class="user-header">
+                <div class="user-avatar">M</div>
+                <div class="user-info">
+                    <h1 class="user-name">Makeshkumar</h1>
+                    <p class="user-status">Active Member</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card info-card">
+                <h3>Personal Information</h3>
+                <div class="info-item">
+                    <span class="label">Username:</span>
+                    <span class="value">Makeshkumar</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Account Status:</span>
+                    <span class="value status-active">Active</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Member Since:</span>
+                    <span class="value">2022</span>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <h3>Quick Stats</h3>
+                <div class="stats-container">
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Invoices</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Orders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Profile -->
+    <div id="profile" class="section">
+        <div class="card">
+            <h2>Personal Details</h2>
+            <p><strong>Name:</strong> John Doe</p>
+            <p><strong>Email:</strong> john@example.com</p>
+            <p><strong>Phone:</strong> 9876543210</p>
+        </div>
+
+        <div class="card">
+            <h2>Educational Details</h2>
+            <p><strong>Degree:</strong> B.Tech Computer Science</p>
+            <p><strong>University:</strong> ABC University</p>
+            <p><strong>Year:</strong> 2022</p>
+        </div>
+    </div>
+
+    <!-- Change Password -->
+    <div id="password" class="section">
+        <div class="card">
+            <h2>Change Password</h2>
+            <input type="password" placeholder="Current Password">
+            <input type="password" placeholder="New Password">
+            <input type="password" placeholder="Confirm Password">
+            <button onclick="alert('Password Changed Successfully!')">Update Password</button>
+        </div>
+    </div>
+
+    <!-- Manage Invoice -->
+    <div id="invoice" class="section">
+        <div class="card">
+            <h2>Invoice List</h2>
+            <table>
+                <tr>
+                    <th>Invoice ID</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>#INV001</td>
+                    <td>01-03-2026</td>
+                    <td>₹1500</td>
+                    <td><button onclick="viewDetails('Invoice #INV001 Details')">View</button></td>
+                </tr>
+                <tr>
+                    <td>#INV002</td>
+                    <td>15-02-2026</td>
+                    <td>₹2300</td>
+                    <td><button onclick="viewDetails('Invoice #INV002 Details')">View</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Manage Orders -->
+    <div id="orders" class="section">
+        <div class="card">
+            <h2>Order List</h2>
+            <table>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>#ORD101</td>
+                    <td>20-02-2026</td>
+                    <td>Delivered</td>
+                    <td><button onclick="viewDetails('Order #ORD101 Details')">View</button></td>
+                </tr>
+                <tr>
+                    <td>#ORD102</td>
+                    <td>10-02-2026</td>
+                    <td>Shipped</td>
+                    <td><button onclick="viewDetails('Order #ORD102 Details')">View</button></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showSection(sectionId) {
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(section => section.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+}
+
+function viewDetails(message) {
+    alert(message);
+}
+</script>
+
+</body>
+</html>
